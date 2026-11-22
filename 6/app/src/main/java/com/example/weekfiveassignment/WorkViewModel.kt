@@ -1,14 +1,19 @@
 package com.example.weekfiveassignment
 
+import android.app.Application
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.os.Handler
 import android.os.HandlerThread
+import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 
-class WorkViewModel : ViewModel() {
+class WorkViewModel(application: Application) : AndroidViewModel(application) {
     private var handlerThread: HandlerThread? = null
     private var worker: Handler? = null
+    private var mediaPlayer: MediaPlayer? = null
 
     private val _progress = MutableLiveData(0)
     val progress: LiveData<Int> = _progress
@@ -18,6 +23,49 @@ class WorkViewModel : ViewModel() {
 
     @Volatile
     private var running = false
+
+    private fun playMusic() {
+        stopMusic()
+        try {
+            val afd = getApplication<Application>().resources.openRawResourceFd(R.raw.background_music)
+            if (afd != null) {
+                mediaPlayer = MediaPlayer().apply {
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .build()
+                    )
+                    setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                    afd.close()
+                    setVolume(1.0f, 1.0f)
+                    prepare()
+                    isLooping = true
+                    start()
+                }
+                Log.d("WorkViewModel", "Background music started.")
+            } else {
+                Log.e("WorkViewModel", "openRawResourceFd returned null.")
+            }
+        } catch (e: Exception) {
+            Log.e("WorkViewModel", "Error playing music", e)
+        }
+    }
+
+    private fun stopMusic() {
+        mediaPlayer?.let {
+            try {
+                if (it.isPlaying) {
+                    it.stop()
+                }
+            } catch (e: Exception) {
+                Log.e("WorkViewModel", "Error stopping music", e)
+            } finally {
+                it.release()
+            }
+        }
+        mediaPlayer = null
+    }
 
     fun start() {
         if (running) return
@@ -30,6 +78,8 @@ class WorkViewModel : ViewModel() {
 
         _status.postValue("Preparing")
         _progress.postValue(0)
+
+        playMusic()
 
         worker?.post {
             try {
@@ -67,6 +117,7 @@ class WorkViewModel : ViewModel() {
                 _status.postValue("Cancelled")
             } finally {
                 running = false
+                stopMusic()
             }
         }
     }
@@ -75,11 +126,13 @@ class WorkViewModel : ViewModel() {
         if (running) {
             running = false
             _status.postValue("Cancelled")
+            stopMusic()
         }
     }
 
     override fun onCleared() {
         running = false
+        stopMusic()
         handlerThread?.quitSafely()
         super.onCleared()
     }
