@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "WeekFiveAssignment"
+rootProject.name = "5"
 include(":app")
