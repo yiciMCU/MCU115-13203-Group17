@@ -34,7 +34,11 @@ class TimerService : Service() {
             override fun onFinish() {
                 sendTimeUpdate(0L)
 
-                // 下一步會在這裡加入啟動 FinishActivity 的程式
+                val finishIntent = Intent(this@TimerService, FinishActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(finishIntent)
+
                 stopSelf()
             }
         }.start()
@@ -53,6 +57,7 @@ class TimerService : Service() {
         timer = null
         super.onDestroy()
     }
+
 
     override fun onBind(intent: Intent?): IBinder? = null
 

@@ -6,4 +6,9 @@
     <string name="stop">Stop</string>
     <string name="_25_00">25:00</string>
     <string name="remaining_time">Remaining Time</string>
+    <string name="happy">🎉</string>
+    <string name="focus_session_complete">Focus Session Complete!</string>
+    <string name="_00_00">00:00</string>
+    <string name="great_job_staying_focused">Great job staying focused!</string>
+    <string name="back_to_home">Back to Home</string>
 </resources>

@@ -72,6 +72,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        // 從 FinishActivity 返回首頁時重設狀態
+        statusText.text = "Reader to Focus"
+        statusText.setTextColor(Color.parseColor("#00C853"))
+        timerText.text = "25:00"
+    }
+
     override fun onStart() {
         super.onStart()
 
