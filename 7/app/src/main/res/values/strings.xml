@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">7</string>
     <string name="smart_pomodoro_focus_timer">Smart Pomodoro Focus Timer</string>
+    <string name="reader_to_focus">Reader to Focus</string>
+    <string name="start">Start Focus</string>
+    <string name="stop">Stop</string>
 </resources>
