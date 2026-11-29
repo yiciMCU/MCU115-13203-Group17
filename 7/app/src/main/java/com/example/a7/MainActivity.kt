@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -16,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
 
     private lateinit var timerText: TextView
+    private lateinit var statusText: TextView
 
     private val timerReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -49,8 +51,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         timerText = findViewById(R.id.timerText)
+        statusText = findViewById(R.id.statusText)
 
         findViewById<Button>(R.id.button1).setOnClickListener {
+            statusText.text = "Focusing..."
+            statusText.setTextColor(Color.parseColor("#F44336"))
+
             startService(Intent(this, TimerService::class.java))
         }
 
@@ -59,7 +65,10 @@ class MainActivity : AppCompatActivity() {
                 action = TimerService.ACTION_STOP
             }
             startService(stopIntent)
+
             timerText.text = "25:00"
+            statusText.text = "Reader to Focus"
+            statusText.setTextColor(Color.parseColor("#00C853"))
         }
     }
 
