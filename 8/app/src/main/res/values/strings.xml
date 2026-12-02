@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">8</string>
+    <string name="car">車子廠牌:</string>
+    <string name="inputcar">請輸入車子廠牌</string>
+    <string name="model">車型:</string>
+    <string name="inputmodel">請輸入車型</string>
+    <string name="year">年份:</string>
+    <string name="inputyear">請輸入車子年份</string>
+    <string name="money">價格:</string>
+    <string name="inputmoney">請輸入車子價格</string>
+    <string name="Insert">新增</string>
+    <string name="Update">修改</string>
+    <string name="Delete">刪除</string>
+    <string name="Query">查詢</string>
+</resources>
