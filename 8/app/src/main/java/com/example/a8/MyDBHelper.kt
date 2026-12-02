@@ -1,5 +1,9 @@
 package com.example.a8
 
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+
 class MyDBHelper (
     context: Context,
     name: String = DB_NAME,
@@ -12,10 +16,11 @@ class MyDBHelper (
     }
 
     override fun onCreate(db: SQLiteDatabase?) {
-
+        db?.execSQL("CREATE TABLE myTable(car TEXT PRIMARY KEY, model TEXT NOT NULL, year TEXT NOT NULL, money TEXT NOT NULL)")
     }
 
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
-
+        db?.execSQL("DROP TABLE IF EXISTS myTable")
+        onCreate(db)
     }
 }
