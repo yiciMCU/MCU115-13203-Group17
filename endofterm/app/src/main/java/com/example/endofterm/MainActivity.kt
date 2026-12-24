@@ -23,13 +23,18 @@ class MainActivity : AppCompatActivity() {
         val btnRegister = findViewById<Button>(R.id.btnRegister)
 
         btnLogin.setOnClickListener {
-            val email = etEmail.text.toString()
+            val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString()
 
-            if (email.isEmpty() || password.isEmpty()) {
+            if (email.isBlank() || password.isBlank()) {
                 Toast.makeText(this, "請輸入帳號及密碼", Toast.LENGTH_SHORT).show()
+            } else if (dbHelper.checkMember(email, password)) {
+                val intent = Intent(this, HomeActivity::class.java)
+                intent.putExtra("member_email", email)
+                startActivity(intent)
+                finish()
             } else {
-                Toast.makeText(this, "登入功能稍後完成", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "帳號或密碼錯誤", Toast.LENGTH_SHORT).show()
             }
         }
 
