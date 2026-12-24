@@ -3,8 +3,14 @@
     <string name="ramen">拉麵</string>
     <string name="eattime">EatTime</string>
     <string name="slogan">探索美食，收藏每一份美好</string>
-    <string name="email">請輸入電子郵件</string>
-    <string name="password">請輸入密碼</string>
+    <string name="inputname">請輸入電子信箱</string>
+    <string name="inputpassword">請輸入密碼</string>
     <string name="login">登入</string>
     <string name="newaccount">註冊新帳號</string>
+    <string name="establisheattime">建立 EatTime 帳號</string>
+    <string name="name">會員名稱</string>
+    <string name="email">電子郵件</string>
+    <string name="password">密碼</string>
+    <string name="twopassword">再次輸入密碼</string>
+    <string name="account">建立帳號</string>
 </resources>
