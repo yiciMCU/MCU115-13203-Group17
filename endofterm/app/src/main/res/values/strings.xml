@@ -21,4 +21,11 @@
     <string name="me">我的收藏</string>
     <string name="i">個人資料</string>
     <string name="google_maps">Google Maps</string>
+    <string name="Restaurant">📍 餐廳地址</string>
+    <string name="load">地址載入中...</string>
+    <string name="iphone">📞 電話號碼</string>
+    <string name="noiphone">未提供電話</string>
+    <string name="load2">狀態載入中...</string>
+    <string name="Status">🕒 營業狀態</string>
+    <string name="Back">返回</string>
 </resources>

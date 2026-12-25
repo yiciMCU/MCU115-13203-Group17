@@ -27,6 +27,12 @@
         <activity
             android:name=".HomeActivity"
             android:exported="false" />
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${PLACES_API_KEY}" />
+        <activity
+            android:name=".RestaurantDetailActivity"
+            android:exported="false" />
     </application>
     <uses-permission android:name="android.permission.INTERNET" />
 </manifest>

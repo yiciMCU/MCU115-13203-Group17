@@ -1,5 +1,7 @@
 package com.example.endofterm
 
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -8,6 +10,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.Place
@@ -58,14 +61,17 @@ class HomeActivity : AppCompatActivity() {
         val searchButton = findViewById<Button>(R.id.btnSearch)
         val apiKey = BuildConfig.PLACES_API_KEY
 
-        if (apiKey.isBlank() || apiKey == "DEFAULT_API_KEY") {
+        if (apiKey.isBlank() || apiKey.startsWith("DEFAULT_")) {
             resultMessage.text = "請先在 secrets.properties 設定 Google Maps 金鑰"
             resultMessage.visibility = View.VISIBLE
             searchButton.isEnabled = false
             return
         }
 
-        Places.initializeWithNewPlacesApiEnabled(applicationContext, apiKey)
+        Places.initializeWithNewPlacesApiEnabled(
+            applicationContext,
+            apiKey
+        )
         placesClient = Places.createClient(this)
 
         resultMessage.text = "輸入料理或地區名稱後按搜尋"
@@ -87,8 +93,15 @@ class HomeActivity : AppCompatActivity() {
         }
 
         val queryParts = mutableListOf<String>()
-        if (keyword.isNotBlank()) queryParts.add(keyword)
-        if (category != "全部類別") queryParts.add(category)
+
+        if (keyword.isNotBlank()) {
+            queryParts.add(keyword)
+        }
+
+        if (category != "全部類別") {
+            queryParts.add(category)
+        }
+
         queryParts.add("餐廳")
         val query = queryParts.joinToString(" ")
 
@@ -103,7 +116,9 @@ class HomeActivity : AppCompatActivity() {
                 Place.Field.DISPLAY_NAME,
                 Place.Field.FORMATTED_ADDRESS
             )
-        ).setMaxResultCount(10).build()
+        )
+            .setMaxResultCount(10)
+            .build()
 
         placesClient.searchByText(request)
             .addOnSuccessListener { response ->
@@ -128,25 +143,45 @@ class HomeActivity : AppCompatActivity() {
         resultMessage.visibility = View.GONE
 
         places.forEach { place ->
-            val card = TextView(this).apply {
-                val name = place.displayName ?: "餐廳名稱未提供"
-                val address = place.formattedAddress ?: "地址未提供"
+            val name = place.displayName ?: "餐廳名稱未提供"
+            val address = place.formattedAddress ?: "地址未提供"
 
+            val card = TextView(this).apply {
                 text = "$name\n$address"
                 textSize = 16f
-                setTextColor(android.graphics.Color.parseColor("#654321"))
+                setTextColor(Color.parseColor("#654321"))
                 setPadding(dp(18), dp(18), dp(18), dp(18))
                 setBackgroundResource(R.drawable.bg_recommend_card)
                 elevation = dp(3).toFloat()
             }
 
+            card.setOnClickListener {
+                openRestaurantDetails(place)
+            }
+
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            params.topMargin = dp(12)
+            ).apply {
+                topMargin = dp(12)
+            }
+
             resultList.addView(card, params)
         }
+    }
+
+    private fun openRestaurantDetails(place: Place) {
+        val placeId = place.id
+
+        if (placeId.isNullOrBlank()) {
+            Toast.makeText(this, "找不到餐廳資料", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val intent = Intent(this, RestaurantDetailActivity::class.java)
+        intent.putExtra("place_id", placeId)
+        intent.putExtra("address", place.formattedAddress.orEmpty())
+        startActivity(intent)
     }
 
     private fun dp(value: Int): Int {
