@@ -18,8 +18,7 @@
     <string name="food">美食類別</string>
     <string name="search">搜尋美食</string>
     <string name="recommendation">✨ 為你推薦</string>
-    <string name="japan">日式料理\n拉麵、壽司、丼飯</string>
-    <string name="curry">暖心咖哩\n咖哩飯、定食、家常料理</string>
     <string name="me">我的收藏</string>
     <string name="i">個人資料</string>
+    <string name="google_maps">Google Maps</string>
 </resources>

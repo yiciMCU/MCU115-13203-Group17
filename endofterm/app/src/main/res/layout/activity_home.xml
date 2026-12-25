@@ -104,27 +104,27 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/txtRecommendInfo"
+                android:id="@+id/txtResultMessage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:padding="18dp"
-                android:background="@drawable/bg_recommend_card"
-                android:elevation="3dp"
-                android:text="@string/japan"
-                android:textColor="#654321"
-                android:textSize="16sp" />
+                android:textColor="#777777"
+                android:textSize="15sp"
+                android:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/resultList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:padding="18dp"
-                android:background="@drawable/bg_recommend_card"
-                android:elevation="3dp"
-                android:text="@string/curry"
-                android:textColor="#654321"
-                android:textSize="16sp" />
+                android:layout_marginTop="8dp"
+                android:text="@string/google_maps"
+                android:textColor="#5E5E5E"
+                android:textSize="12sp" />
 
         </LinearLayout>
     </ScrollView>

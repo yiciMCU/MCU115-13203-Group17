@@ -28,4 +28,5 @@
             android:name=".HomeActivity"
             android:exported="false" />
     </application>
+    <uses-permission android:name="android.permission.INTERNET" />
 </manifest>

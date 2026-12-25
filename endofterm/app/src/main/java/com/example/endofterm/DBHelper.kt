@@ -44,19 +44,8 @@ class DBHelper(context: Context) :
         oldVersion: Int,
         newVersion: Int
     ) {
-        if (oldVersion < 2) {
-            val createTable = """
-            CREATE TABLE IF NOT EXISTS $TABLE_MEMBER (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                $COL_EMAIL TEXT NOT NULL UNIQUE,
-                $COL_PASSWORD TEXT NOT NULL,
-                $COL_NAME TEXT NOT NULL,
-                $COL_DATE TEXT NOT NULL
-            )
-        """.trimIndent()
-
-            db.execSQL(createTable)
-        }
+        db.execSQL("DROP TABLE IF EXISTS $TABLE_MEMBER")
+        onCreate(db)
     }
     fun insertMember(
         email: String,
