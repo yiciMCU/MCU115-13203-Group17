@@ -9,7 +9,7 @@
     <string name="newaccount">註冊新帳號</string>
     <string name="establisheattime">建立 EatTime 帳號</string>
     <string name="name">會員名稱</string>
-    <string name="email">電子郵件</string>
+    <string name="email">電子信箱</string>
     <string name="password">密碼</string>
     <string name="twopassword">再次輸入密碼</string>
     <string name="account">建立帳號</string>
@@ -34,4 +34,8 @@
     <string name="favorite_removed">已從我的收藏移除</string>
     <string name="favorite_add_failed">收藏沒有加入成功，請再試一次</string>
     <string name="favorite_login_required">請先登入後使用我的收藏。</string>
+    <string name="logout">登出</string>
+    <string name="load3">載入中……</string>
+    <string name="date">註冊日期</string>
+    <string name="modify">修改密碼</string>
 </resources>

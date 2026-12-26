@@ -114,6 +114,24 @@ class DBHelper(context: Context) :
         return savedHash != null && verifyPassword(password, savedHash)
     }
 
+    fun updatePassword(email: String, newPassword: String): Boolean {
+        val db = writableDatabase
+
+        val values = ContentValues().apply {
+            put(COL_PASSWORD, createPasswordHash(newPassword))
+        }
+
+        val result = db.update(
+            TABLE_MEMBER,
+            values,
+            "$COL_EMAIL = ?",
+            arrayOf(email)
+        )
+
+        db.close()
+        return result > 0
+    }
+
     fun getMemberByEmail(email: String): Member? {
         val db = readableDatabase
 
