@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
-
 class ProfileActivity : AppCompatActivity() {
 
     private var memberEmail = ""
@@ -41,6 +40,12 @@ class ProfileActivity : AppCompatActivity() {
 
             startActivity(intent)
             finish()
+        }
+
+        val etFeedback = findViewById<EditText>(R.id.etFeedback)
+
+        findViewById<Button>(R.id.btnSendFeedback).setOnClickListener {
+            saveFeedback(etFeedback.text.toString())
         }
 
         if (memberEmail.isBlank()) {
@@ -165,6 +170,28 @@ class ProfileActivity : AppCompatActivity() {
             inputType =
                 InputType.TYPE_CLASS_TEXT or
                         InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+    }
+    private fun saveFeedback(rawContent: String) {
+        val content = rawContent.trim()
+
+        if (content.isBlank()) {
+            Toast.makeText(this, "請先輸入問題或建議", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (memberEmail.isBlank()) {
+            Toast.makeText(this, "請先登入再送出意見", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val saved = DBHelper(this).addFeedback(memberEmail, content)
+
+        if (saved) {
+            Toast.makeText(this, "意見已保存在此裝置", Toast.LENGTH_SHORT).show()
+            findViewById<EditText>(R.id.etFeedback).text.clear()
+        } else {
+            Toast.makeText(this, "儲存失敗，請再試一次", Toast.LENGTH_SHORT).show()
         }
     }
 }

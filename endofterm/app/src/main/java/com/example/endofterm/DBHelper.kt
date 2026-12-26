@@ -15,7 +15,7 @@ class DBHelper(context: Context) :
 
     companion object {
         private const val DATABASE_NAME = "EatTime.db"
-        private const val DATABASE_VERSION = 3
+        private const val DATABASE_VERSION = 4
 
         const val TABLE_MEMBER = "Member"
         const val COL_ID = "memberId"
@@ -30,6 +30,12 @@ class DBHelper(context: Context) :
         const val COL_FAVORITE_PLACE_ID = "placeId"
         const val COL_FAVORITE_NAME = "restaurantName"
         const val COL_FAVORITE_ADDRESS = "address"
+
+        const val TABLE_FEEDBACK = "UserFeedback"
+        const val COL_FEEDBACK_ID = "feedbackId"
+        const val COL_FEEDBACK_MEMBER_EMAIL = "memberEmail"
+        const val COL_FEEDBACK_CONTENT = "content"
+        const val COL_FEEDBACK_CREATED_AT = "createdAt"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -45,6 +51,7 @@ class DBHelper(context: Context) :
 
         db.execSQL(createTable)
         createFavoriteTable(db)
+        createFeedbackTable(db)
     }
 
     override fun onUpgrade(
@@ -54,6 +61,10 @@ class DBHelper(context: Context) :
     ) {
         if (oldVersion < 3) {
             createFavoriteTable(db)
+        }
+
+        if (oldVersion < 4) {
+            createFeedbackTable(db)
         }
     }
 
@@ -340,5 +351,34 @@ class DBHelper(context: Context) :
         } finally {
             spec.clearPassword()
         }
+    }
+    private fun createFeedbackTable(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+        CREATE TABLE IF NOT EXISTS $TABLE_FEEDBACK (
+            $COL_FEEDBACK_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+            $COL_FEEDBACK_MEMBER_EMAIL TEXT NOT NULL,
+            $COL_FEEDBACK_CONTENT TEXT NOT NULL,
+            $COL_FEEDBACK_CREATED_AT INTEGER NOT NULL
+        )
+        """.trimIndent()
+        )
+    }
+    fun addFeedback(
+        memberEmail: String,
+        content: String
+    ): Boolean {
+        val db = writableDatabase
+
+        val values = ContentValues().apply {
+            put(COL_FEEDBACK_MEMBER_EMAIL, memberEmail)
+            put(COL_FEEDBACK_CONTENT, content)
+            put(COL_FEEDBACK_CREATED_AT, System.currentTimeMillis())
+        }
+
+        val result = db.insert(TABLE_FEEDBACK, null, values)
+        db.close()
+
+        return result != -1L
     }
 }
