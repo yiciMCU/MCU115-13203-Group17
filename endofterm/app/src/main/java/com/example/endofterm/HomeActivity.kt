@@ -86,6 +86,12 @@ class HomeActivity : AppCompatActivity() {
             searchPlaces()
         }
 
+        findViewById<Button>(R.id.btnProfile).setOnClickListener {
+            val intent = Intent(this, ProfileActivity::class.java)
+            intent.putExtra("member_email", memberEmail)
+            startActivity(intent)
+        }
+
         findViewById<Button>(R.id.btnFavorites).setOnClickListener {
             val intent = Intent(this, FavoritesActivity::class.java)
             intent.putExtra("member_email", memberEmail)
