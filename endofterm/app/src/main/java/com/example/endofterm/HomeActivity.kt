@@ -16,6 +16,7 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.google.android.libraries.places.api.net.SearchByTextRequest
+import java.util.Locale
 
 class HomeActivity : AppCompatActivity() {
 
@@ -24,10 +25,12 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var categorySpinner: Spinner
     private lateinit var resultMessage: TextView
     private lateinit var resultList: LinearLayout
+    private var memberEmail = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+        memberEmail = intent.getStringExtra("member_email").orEmpty()
 
         searchInput = findViewById(R.id.etSearch)
         categorySpinner = findViewById(R.id.spCategory)
@@ -59,6 +62,11 @@ class HomeActivity : AppCompatActivity() {
         categorySpinner.adapter = adapter
 
         val searchButton = findViewById<Button>(R.id.btnSearch)
+        findViewById<Button>(R.id.btnFavorites).setOnClickListener {
+            val favoritesIntent = Intent(this, FavoritesActivity::class.java)
+            favoritesIntent.putExtra("member_email", memberEmail)
+            startActivity(favoritesIntent)
+        }
         val apiKey = BuildConfig.PLACES_API_KEY
 
         if (apiKey.isBlank() || apiKey.startsWith("DEFAULT_")) {
@@ -70,7 +78,8 @@ class HomeActivity : AppCompatActivity() {
 
         Places.initializeWithNewPlacesApiEnabled(
             applicationContext,
-            apiKey
+            apiKey,
+            Locale.TAIWAN
         )
         placesClient = Places.createClient(this)
 
@@ -181,6 +190,8 @@ class HomeActivity : AppCompatActivity() {
         val intent = Intent(this, RestaurantDetailActivity::class.java)
         intent.putExtra("place_id", placeId)
         intent.putExtra("address", place.formattedAddress.orEmpty())
+        intent.putExtra("name", place.displayName.orEmpty())
+        intent.putExtra("member_email", memberEmail)
         startActivity(intent)
     }
 

@@ -34,6 +34,11 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    kotlin {
+        compilerOptions {
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
+        }
+    }
 }
 
 dependencies {
@@ -42,7 +47,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
-    implementation("com.google.android.libraries.places:places:4.1.0")
+    implementation("com.google.android.libraries.places:places:6.1.0")
     implementation("com.google.android.gms:play-services-maps:20.1.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

@@ -6,4 +6,5 @@
     </style>
 
     <style name="Theme.EndOfTerm" parent="Base.Theme.EndOfTerm" />
+    <style name="EatTimePlaceDetailsTheme" parent="PlacesMaterialTheme" />
 </resources>

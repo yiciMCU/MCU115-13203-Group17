@@ -28,4 +28,10 @@
     <string name="load2">狀態載入中...</string>
     <string name="Status">🕒 營業狀態</string>
     <string name="Back">返回</string>
+    <string name="add_to_favorites">加入我的收藏</string>
+    <string name="already_favorite">已加入我的收藏（點擊移除）</string>
+    <string name="favorite_added">已加入我的收藏</string>
+    <string name="favorite_removed">已從我的收藏移除</string>
+    <string name="favorite_add_failed">收藏沒有加入成功，請再試一次</string>
+    <string name="favorite_login_required">請先登入後使用我的收藏。</string>
 </resources>

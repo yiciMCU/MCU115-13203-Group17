@@ -15,7 +15,7 @@ class DBHelper(context: Context) :
 
     companion object {
         private const val DATABASE_NAME = "EatTime.db"
-        private const val DATABASE_VERSION = 2
+        private const val DATABASE_VERSION = 3
 
         const val TABLE_MEMBER = "Member"
         const val COL_ID = "memberId"
@@ -23,6 +23,13 @@ class DBHelper(context: Context) :
         const val COL_PASSWORD = "password"
         const val COL_NAME = "memberName"
         const val COL_DATE = "registerDate"
+
+        const val TABLE_FAVORITE = "FavoriteRestaurant"
+        const val COL_FAVORITE_ID = "favoriteId"
+        const val COL_FAVORITE_MEMBER_EMAIL = "memberEmail"
+        const val COL_FAVORITE_PLACE_ID = "placeId"
+        const val COL_FAVORITE_NAME = "restaurantName"
+        const val COL_FAVORITE_ADDRESS = "address"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -37,6 +44,7 @@ class DBHelper(context: Context) :
 """.trimIndent()
 
         db.execSQL(createTable)
+        createFavoriteTable(db)
     }
 
     override fun onUpgrade(
@@ -44,8 +52,24 @@ class DBHelper(context: Context) :
         oldVersion: Int,
         newVersion: Int
     ) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_MEMBER")
-        onCreate(db)
+        if (oldVersion < 3) {
+            createFavoriteTable(db)
+        }
+    }
+
+    private fun createFavoriteTable(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+        CREATE TABLE IF NOT EXISTS $TABLE_FAVORITE (
+            $COL_FAVORITE_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+            $COL_FAVORITE_MEMBER_EMAIL TEXT NOT NULL,
+            $COL_FAVORITE_PLACE_ID TEXT NOT NULL,
+            $COL_FAVORITE_NAME TEXT NOT NULL,
+            $COL_FAVORITE_ADDRESS TEXT NOT NULL,
+            UNIQUE($COL_FAVORITE_MEMBER_EMAIL, $COL_FAVORITE_PLACE_ID)
+        )
+        """.trimIndent()
+        )
     }
     fun insertMember(
         email: String,
@@ -164,6 +188,100 @@ class DBHelper(context: Context) :
         db.close()
 
         return result > 0
+    }
+
+    fun isFavorite(memberEmail: String, placeId: String): Boolean {
+        val db = readableDatabase
+        val cursor = db.query(
+            TABLE_FAVORITE,
+            arrayOf(COL_FAVORITE_ID),
+            "$COL_FAVORITE_MEMBER_EMAIL = ? AND $COL_FAVORITE_PLACE_ID = ?",
+            arrayOf(memberEmail, placeId),
+            null,
+            null,
+            null
+        )
+
+        val found = cursor.moveToFirst()
+        cursor.close()
+        db.close()
+        return found
+    }
+
+    fun addFavorite(
+        memberEmail: String,
+        placeId: String,
+        restaurantName: String,
+        address: String
+    ): Boolean {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COL_FAVORITE_MEMBER_EMAIL, memberEmail)
+            put(COL_FAVORITE_PLACE_ID, placeId)
+            put(COL_FAVORITE_NAME, restaurantName)
+            put(COL_FAVORITE_ADDRESS, address)
+        }
+
+        val result = db.insertWithOnConflict(
+            TABLE_FAVORITE,
+            null,
+            values,
+            SQLiteDatabase.CONFLICT_REPLACE
+        )
+
+        db.close()
+        return result != -1L
+    }
+
+    fun removeFavorite(memberEmail: String, placeId: String): Boolean {
+        val db = writableDatabase
+        val result = db.delete(
+            TABLE_FAVORITE,
+            "$COL_FAVORITE_MEMBER_EMAIL = ? AND $COL_FAVORITE_PLACE_ID = ?",
+            arrayOf(memberEmail, placeId)
+        )
+
+        db.close()
+        return result > 0
+    }
+
+    fun getFavorites(memberEmail: String): List<FavoriteRestaurant> {
+        val db = readableDatabase
+        val cursor = db.query(
+            TABLE_FAVORITE,
+            arrayOf(
+                COL_FAVORITE_PLACE_ID,
+                COL_FAVORITE_NAME,
+                COL_FAVORITE_ADDRESS
+            ),
+            "$COL_FAVORITE_MEMBER_EMAIL = ?",
+            arrayOf(memberEmail),
+            null,
+            null,
+            "$COL_FAVORITE_ID DESC"
+        )
+
+        val favorites = mutableListOf<FavoriteRestaurant>()
+
+        while (cursor.moveToNext()) {
+            favorites.add(
+                FavoriteRestaurant(
+                    placeId = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_FAVORITE_PLACE_ID)
+                    ),
+                    restaurantName = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_FAVORITE_NAME)
+                    ),
+                    address = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_FAVORITE_ADDRESS)
+                    )
+                )
+            )
+        }
+
+        cursor.close()
+        db.close()
+        return favorites
     }
     private fun createPasswordHash(password: String): String {
         val salt = ByteArray(16)
