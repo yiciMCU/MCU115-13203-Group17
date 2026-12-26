@@ -14,7 +14,7 @@
     <string name="twopassword">再次輸入密碼</string>
     <string name="account">建立帳號</string>
     <string name="eat">今天想吃點什麼？</string>
-    <string name="restaurant">輸入餐廳名稱或美食</string>
+    <string name="restaurant">輸入餐廳名稱/地區或美食</string>
     <string name="food">美食類別</string>
     <string name="search">搜尋美食</string>
     <string name="recommendation">✨ 為你推薦</string>

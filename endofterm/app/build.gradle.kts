@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.material)
     implementation("com.google.android.libraries.places:places:6.1.0")
     implementation("com.google.android.gms:play-services-maps:20.1.0")
+    implementation("com.google.android.gms:play-services-location:21.4.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
