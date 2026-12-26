@@ -357,6 +357,7 @@ class HomeActivity : AppCompatActivity() {
                     RestaurantDetailActivity::class.java
                 ).apply {
                     putExtra("place_id", placeId)
+                    putExtra("name", placeName)
                     putExtra("address", address)
                     putExtra("member_email", memberEmail)
                 }

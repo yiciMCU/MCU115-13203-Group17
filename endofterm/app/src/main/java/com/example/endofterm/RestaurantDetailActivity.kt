@@ -90,6 +90,12 @@ class RestaurantDetailActivity : AppCompatActivity(), OnMapReadyCallback {
 
         detailsFragment.setPlaceLoadListener(object : PlaceLoadListener {
             override fun onSuccess(place: Place) {
+                restaurantName =
+                    place.displayName.orEmpty().ifBlank { restaurantName }
+
+                restaurantAddress =
+                    place.formattedAddress.orEmpty().ifBlank { restaurantAddress }
+
                 val location = place.location ?: return
                 targetLatLng = location
 
