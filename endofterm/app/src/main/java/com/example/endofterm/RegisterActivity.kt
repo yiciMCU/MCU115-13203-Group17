@@ -69,5 +69,8 @@ class RegisterActivity : AppCompatActivity() {
                 Toast.makeText(this, "這個電子郵件可能已註冊", Toast.LENGTH_SHORT).show()
             }
         }
+        findViewById<Button>(R.id.btnBackToLogin).setOnClickListener {
+            finish()
+        }
     }
 }
